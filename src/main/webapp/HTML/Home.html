@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JobPortal - Find Your Dream Career</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: {
+              50: '#f0f9ff',
+              100: '#e0f2fe',
+              200: '#bae6fd',
+              300: '#7dd3fc',
+              400: '#38bdf8',
+              500: '#0ea5e9',
+              600: '#0284c7',
+              700: '#0369a1',
+              800: '#075985',
+              900: '#0c4a6e',
+            },
+            secondary: {
+              50: '#fdf4ff',
+              100: '#fae8ff',
+              200: '#f5d0fe',
+              300: '#f0abfc',
+              400: '#e879f9',
+              500: '#d946ef',
+              600: '#c026d3',
+              700: '#a21caf',
+              800: '#86198f',
+              900: '#701a75',
+            }
+          },
+          animation: {
+            'fade-in': 'fadeIn 0.5s ease-in-out',
+            'slide-up': 'slideUp 0.5s ease-out',
+            'pulse-slow': 'pulse 3s infinite',
+            'float': 'float 6s ease-in-out infinite',
+            'bounce-slow': 'bounce 2s infinite',
+          },
+          keyframes: {
+            fadeIn: {
+              '0%': { opacity: '0' },
+              '100%': { opacity: '1' },
+            },
+            slideUp: {
+              '0%': { transform: 'translateY(20px)', opacity: '0' },
+              '100%': { transform: 'translateY(0)', opacity: '1' },
+            },
+            float: {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-10px)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom gradient colors */
+    .hero-gradient {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    .btn-gradient {
+      background: linear-gradient(90deg, #667eea, #764ba2);
+    }
+    .category-gradient {
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    }
+    .stats-gradient {
+      background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    }
+    .card-hover {
+      transition: all 0.3s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    }
+    .text-shadow {
+      text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .glass-effect {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .gradient-text {
+      background: linear-gradient(90deg, #667eea, #764ba2);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .stagger-animation > * {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeInUp 0.5s ease forwards;
+    }
+    .stagger-animation > *:nth-child(1) { animation-delay: 0.1s; }
+    .stagger-animation > *:nth-child(2) { animation-delay: 0.2s; }
+    .stagger-animation > *:nth-child(3) { animation-delay: 0.3s; }
+    .stagger-animation > *:nth-child(4) { animation-delay: 0.4s; }
+    .stagger-animation > *:nth-child(5) { animation-delay: 0.5s; }
+    .stagger-animation > *:nth-child(6) { animation-delay: 0.6s; }
+    
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: linear-gradient(135deg, #5a6fd8, #6a4190);
+    }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans overflow-x-hidden">
+
+  <!-- NAVBAR -->
+  <header class="bg-gradient-to-r from-primary-700 via-primary-600 to-secondary-600 shadow-lg sticky top-0 z-50 animate-slide-up">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+      <div class="flex items-center space-x-2">
+        <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center shadow-md">
+          <i class="fas fa-briefcase text-primary-700 text-xl"></i>
+        </div>
+        <h1 class="text-3xl font-bold text-white">JobPortal</h1>
+      </div>
+      <nav class="hidden md:flex space-x-6 text-white text-lg">
+        <a href="#" class="hover:text-gray-200 transition flex items-center space-x-1 group">
+          <i class="fas fa-home group-hover:scale-110 transition-transform"></i>
+          <span>Home</span>
+        </a>
+        <a href="jobs.html" class="hover:text-gray-200 transition flex items-center space-x-1 group">
+          <i class="fas fa-briefcase group-hover:scale-110 transition-transform"></i>
+          <span>Jobs</span>
+        </a>
+        <a href="company.html" class="hover:text-gray-200 transition flex items-center space-x-1 group">
+          <i class="fas fa-building group-hover:scale-110 transition-transform"></i>
+          <span>Companies</span>
+        </a>
+        <a href="login.html" class="hover:text-gray-200 transition flex items-center space-x-1 group">
+          <i class="fas fa-sign-in-alt group-hover:scale-110 transition-transform"></i>
+          <span>Login</span>
+        </a>
+        <a href="Sing.html" class="bg-white text-primary-700 px-4 py-2 rounded-lg font-semibold hover:bg-gray-100 transition flex items-center space-x-1 shadow-md hover:shadow-lg">
+          <i class="fas fa-user-plus"></i>
+          <span>Register</span>
+        </a>
+      </nav>
+      <button class="md:hidden text-white text-2xl">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="relative h-[600px] flex items-center justify-center hero-gradient text-white overflow-hidden">
+    <div class="absolute inset-0 opacity-10 bg-black"></div>
+    <div class="absolute top-10 left-10 w-20 h-20 rounded-full bg-white opacity-10 animate-float"></div>
+    <div class="absolute bottom-20 right-20 w-32 h-32 rounded-full bg-white opacity-10 animate-float" style="animation-delay: 2s;"></div>
+    <div class="absolute top-1/3 right-1/4 w-16 h-16 rounded-full bg-white opacity-10 animate-float" style="animation-delay: 4s;"></div>
+    
+    <div class="relative z-10 text-center px-6 max-w-4xl stagger-animation">
+      <h2 class="text-5xl md:text-6xl font-extrabold text-shadow mb-6">Discover Your <span class="gradient-text">Dream Career</span></h2>
+      <p class="text-xl md:text-2xl mt-4 text-shadow mb-10">Thousands of jobs from top companies. Find your perfect match today.</p>
+
+      <!-- SEARCH BAR -->
+      <div class="mt-10 bg-white p-4 rounded-2xl shadow-2xl w-full max-w-3xl mx-auto flex flex-col md:flex-row gap-4 animate-pulse-slow">
+        <div class="flex-1 flex items-center space-x-3 p-3 rounded-lg border border-gray-300 focus-within:ring-2 focus-within:ring-primary-500 focus-within:border-transparent transition-all">
+          <i class="fas fa-search text-gray-400"></i>
+          <input type="text" placeholder="Job Title, Skills, or Company" class="flex-1 outline-none text-gray-700" />
+        </div>
+        <div class="flex-1 flex items-center space-x-3 p-3 rounded-lg border border-gray-300 focus-within:ring-2 focus-within:ring-primary-500 focus-within:border-transparent transition-all">
+          <i class="fas fa-map-marker-alt text-gray-400"></i>
+          <input type="text" placeholder="Location" class="flex-1 outline-none text-gray-700" />
+        </div>
+        <button class="btn-gradient text-white px-8 py-4 rounded-lg hover:opacity-90 transition font-semibold flex items-center justify-center space-x-2 shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300">
+          <i class="fas fa-search"></i>
+          <span>Search Jobs</span>
+        </button>
+      </div>
+      
+      <div class="mt-8 flex flex-wrap justify-center gap-4 text-sm stagger-animation">
+        <span class="glass-effect px-4 py-2 rounded-full hover:bg-white hover:bg-opacity-20 transition cursor-pointer">Popular: <strong>Developer</strong></span>
+        <span class="glass-effect px-4 py-2 rounded-full hover:bg-white hover:bg-opacity-20 transition cursor-pointer">Designer</span>
+        <span class="glass-effect px-4 py-2 rounded-full hover:bg-white hover:bg-opacity-20 transition cursor-pointer">Marketing</span>
+        <span class="glass-effect px-4 py-2 rounded-full hover:bg-white hover:bg-opacity-20 transition cursor-pointer">Remote</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS SECTION -->
+  <section class="py-12 bg-white">
+    <div class="max-w-7xl mx-auto px-6 stagger-animation">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+        <div class="text-center p-6 rounded-xl hover:bg-gray-50 transition-all duration-300 card-hover">
+          <div class="text-4xl font-bold text-primary-700 mb-2 animate-bounce-slow">50K+</div>
+          <div class="text-gray-600">Active Jobs</div>
+        </div>
+        <div class="text-center p-6 rounded-xl hover:bg-gray-50 transition-all duration-300 card-hover">
+          <div class="text-4xl font-bold text-secondary-600 mb-2 animate-bounce-slow" style="animation-delay: 0.2s;">10K+</div>
+          <div class="text-gray-600">Companies</div>
+        </div>
+        <div class="text-center p-6 rounded-xl hover:bg-gray-50 transition-all duration-300 card-hover">
+          <div class="text-4xl font-bold text-primary-500 mb-2 animate-bounce-slow" style="animation-delay: 0.4s;">200K+</div>
+          <div class="text-gray-600">Candidates Hired</div>
+        </div>
+        <div class="text-center p-6 rounded-xl hover:bg-gray-50 transition-all duration-300 card-hover">
+          <div class="text-4xl font-bold text-green-500 mb-2 animate-bounce-slow" style="animation-delay: 0.6s;">95%</div>
+          <div class="text-gray-600">Success Rate</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="py-16 px-6 max-w-7xl mx-auto">
+    <div class="text-center mb-12 stagger-animation">
+      <h2 class="text-3xl md:text-4xl font-bold mb-4">Explore Job Categories</h2>
+      <p class="text-gray-600 max-w-2xl mx-auto">Browse jobs by category to find opportunities that match your skills and interests</p>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 stagger-animation">
+      <div class="category-gradient p-6 rounded-2xl shadow-lg card-hover cursor-pointer text-white relative overflow-hidden group">
+        <div class="relative z-10">
+          <i class="fas fa-laptop-code text-3xl mb-4 group-hover:scale-110 transition-transform duration-300"></i>
+          <h3 class="text-xl font-semibold mb-2">IT & Software</h3>
+          <p class="text-sm opacity-90">12,345 jobs</p>
+        </div>
+        <div class="absolute -bottom-4 -right-4 w-20 h-20 rounded-full bg-white opacity-10 group-hover:scale-150 transition-transform duration-500"></div>
+      </div>
+      <div class="bg-gradient-to-r from-green-400 to-blue-400 p-6 rounded-2xl shadow-lg card-hover cursor-pointer text-white relative overflow-hidden group">
+        <div class="relative z-10">
+          <i class="fas fa-chart-line text-3xl mb-4 group-hover:scale-110 transition-transform duration-300"></i>
+          <h3 class="text-xl font-semibold mb-2">Marketing</h3>
+          <p class="text-sm opacity-90">8,765 jobs</p>
+        </div>
+        <div class="absolute -bottom-4 -right-4 w-20 h-20 rounded-full bg-white opacity-10 group-hover:scale-150 transition-transform duration-500"></div>
+      </div>
+      <div class="bg-gradient-to-r from-pink-400 to-purple-400 p-6 rounded-2xl shadow-lg card-hover cursor-pointer text-white relative overflow-hidden group">
+        <div class="relative z-10">
+          <i class="fas fa-chart-pie text-3xl mb-4 group-hover:scale-110 transition-transform duration-300"></i>
+          <h3 class="text-xl font-semibold mb-2">Finance</h3>
+          <p class="text-sm opacity-90">6,543 jobs</p>
+        </div>
+        <div class="absolute -bottom-4 -right-4 w-20 h-20 rounded-full bg-white opacity-10 group-hover:scale-150 transition-transform duration-500"></div>
+      </div>
+      <div class="bg-gradient-to-r from-yellow-400 to-orange-400 p-6 rounded-2xl shadow-lg card-hover cursor-pointer text-white relative overflow-hidden group">
+        <div class="relative z-10">
+          <i class="fas fa-users text-3xl mb-4 group-hover:scale-110 transition-transform duration-300"></i>
+          <h3 class="text-xl font-semibold mb-2">Human Resources</h3>
+          <p class="text-sm opacity-90">4,321 jobs</p>
+        </div>
+        <div class="absolute -bottom-4 -right-4 w-20 h-20 rounded-full bg-white opacity-10 group-hover:scale-150 transition-transform duration-500"></div>
+      </div>
+    </div>
+    <div class="text-center mt-10 stagger-animation">
+      <button class="border-2 border-primary-600 text-primary-600 px-6 py-3 rounded-lg font-semibold hover:bg-primary-600 hover:text-white transition flex items-center space-x-2 mx-auto group hover:shadow-lg transform hover:scale-105 transition-all duration-300">
+        <span>View All Categories</span>
+        <i class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+      </button>
+    </div>
+  </section>
+
+  <!-- FEATURED JOBS -->
+  <section class="py-16 px-6 max-w-7xl mx-auto bg-gray-50 rounded-3xl mb-16">
+    <div class="text-center mb-12 stagger-animation">
+      <h2 class="text-3xl md:text-4xl font-bold mb-4">Featured Jobs</h2>
+      <p class="text-gray-600 max-w-2xl mx-auto">Hand-picked opportunities from top companies</p>
+    </div>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 stagger-animation">
+
+      <div class="p-6 bg-white rounded-2xl shadow-lg card-hover border-l-4 border-primary-500 group">
+        <div class="flex justify-between items-start mb-4">
+          <div>
+            <h3 class="text-xl font-semibold text-gray-800 group-hover:text-primary-700 transition-colors">Senior Java Developer</h3>
+            <p class="text-gray-700 flex items-center mt-1">
+              <i class="fas fa-building text-gray-400 mr-2"></i>
+              Infosys · Bangalore
+            </p>
+          </div>
+          <div class="w-12 h-12 bg-primary-100 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform">
+            <i class="fas fa-laptop-code text-primary-600 text-xl"></i>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2 mb-4">
+          <span class="bg-primary-100 text-primary-700 px-3 py-1 rounded-full text-sm">Java</span>
+          <span class="bg-primary-100 text-primary-700 px-3 py-1 rounded-full text-sm">Spring Boot</span>
+          <span class="bg-primary-100 text-primary-700 px-3 py-1 rounded-full text-sm">Microservices</span>
+        </div>
+        <div class="flex justify-between items-center mt-4">
+          <div>
+            <p class="text-gray-600 text-sm"><i class="fas fa-briefcase mr-1"></i> 2+ years</p>
+            <p class="text-green-600 font-semibold mt-1">$80,000 - $100,000</p>
+          </div>
+          <button class="bg-primary-600 text-white px-4 py-2 rounded-lg hover:bg-primary-700 transition text-sm transform hover:scale-105 transition-all duration-300 shadow-md hover:shadow-lg">
+            Apply Now
+          </button>
+        </div>
+      </div>
+
+      <div class="p-6 bg-white rounded-2xl shadow-lg card-hover border-l-4 border-green-500 group">
+        <div class="flex justify-between items-start mb-4">
+          <div>
+            <h3 class="text-xl font-semibold text-gray-800 group-hover:text-green-600 transition-colors">Frontend Developer</h3>
+            <p class="text-gray-700 flex items-center mt-1">
+              <i class="fas fa-building text-gray-400 mr-2"></i>
+              TCS · Hyderabad
+            </p>
+          </div>
+          <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform">
+            <i class="fas fa-code text-green-600 text-xl"></i>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2 mb-4">
+          <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-sm">React</span>
+          <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-sm">JavaScript</span>
+          <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-sm">CSS</span>
+        </div>
+        <div class="flex justify-between items-center mt-4">
+          <div>
+            <p class="text-gray-600 text-sm"><i class="fas fa-briefcase mr-1"></i> 1-3 years</p>
+            <p class="text-green-600 font-semibold mt-1">$60,000 - $80,000</p>
+          </div>
+          <button class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition text-sm transform hover:scale-105 transition-all duration-300 shadow-md hover:shadow-lg">
+            Apply Now
+          </button>
+        </div>
+      </div>
+
+      <div class="p-6 bg-white rounded-2xl shadow-lg card-hover border-l-4 border-pink-500 group">
+        <div class="flex justify-between items-start mb-4">
+          <div>
+            <h3 class="text-xl font-semibold text-gray-800 group-hover:text-pink-600 transition-colors">Full Stack Engineer</h3>
+            <p class="text-gray-700 flex items-center mt-1">
+              <i class="fas fa-building text-gray-400 mr-2"></i>
+              Wipro · Pune
+            </p>
+          </div>
+          <div class="w-12 h-12 bg-pink-100 rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform">
+            <i class="fas fa-layer-group text-pink-600 text-xl"></i>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2 mb-4">
+          <span class="bg-pink-100 text-pink-700 px-3 py-1 rounded-full text-sm">Node.js</span>
+          <span class="bg-pink-100 text-pink-700 px-3 py-1 rounded-full text-sm">React</span>
+          <span class="bg-pink-100 text-pink-700 px-3 py-1 rounded-full text-sm">MongoDB</span>
+        </div>
+        <div class="flex justify-between items-center mt-4">
+          <div>
+            <p class="text-gray-600 text-sm"><i class="fas fa-briefcase mr-1"></i> 3-5 years</p>
+            <p class="text-green-600 font-semibold mt-1">$90,000 - $120,000</p>
+          </div>
+          <button class="bg-pink-600 text-white px-4 py-2 rounded-lg hover:bg-pink-700 transition text-sm transform hover:scale-105 transition-all duration-300 shadow-md hover:shadow-lg">
+            Apply Now
+          </button>
+        </div>
+      </div>
+
+    </div>
+    <div class="text-center mt-10 stagger-animation">
+      <button class="border-2 border-primary-600 text-primary-600 px-6 py-3 rounded-lg font-semibold hover:bg-primary-600 hover:text-white transition flex items-center space-x-2 mx-auto group hover:shadow-lg transform hover:scale-105 transition-all duration-300">
+        <span>View All Jobs</span>
+        <i class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+      </button>
+    </div>
+  </section>
+
+  <!-- CTA SECTION -->
+  <section class="py-16 px-6 max-w-7xl mx-auto mb-16 stagger-animation">
+    <div class="bg-gradient-to-r from-primary-600 to-secondary-600 rounded-3xl p-10 text-white text-center relative overflow-hidden">
+      <div class="absolute top-0 left-0 w-full h-full opacity-10">
+        <div class="absolute top-10 left-10 w-20 h-20 rounded-full bg-white animate-float"></div>
+        <div class="absolute bottom-20 right-20 w-32 h-32 rounded-full bg-white animate-float" style="animation-delay: 2s;"></div>
+        <div class="absolute top-1/3 right-1/4 w-16 h-16 rounded-full bg-white animate-float" style="animation-delay: 4s;"></div>
+      </div>
+      <div class="relative z-10">
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">Ready to find your dream job?</h2>
+        <p class="text-xl mb-8 max-w-2xl mx-auto">Join thousands of professionals who found their perfect career match through JobPortal</p>
+        <div class="flex flex-col md:flex-row justify-center gap-4">
+          <button class="bg-white text-primary-600 px-8 py-4 rounded-lg font-semibold hover:bg-gray-100 transition flex items-center justify-center space-x-2 shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300">
+            <i class="fas fa-user-plus"></i>
+            <span>Create Account</span>
+          </button>
+          <button class="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold hover:bg-white hover:text-primary-600 transition flex items-center justify-center space-x-2 transform hover:scale-105 transition-all duration-300">
+            <i class="fas fa-play-circle"></i>
+            <span>Watch Demo</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-gradient-to-r from-primary-700 via-primary-600 to-secondary-600 text-white py-12 animate-fade-in">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 stagger-animation">
+        <div>
+          <div class="flex items-center space-x-2 mb-4">
+            <div class="w-8 h-8 rounded-full bg-white flex items-center justify-center">
+              <i class="fas fa-briefcase text-primary-700"></i>
+            </div>
+            <h3 class="text-2xl font-bold">JobPortal</h3>
+          </div>
+          <p class="text-gray-200">Connecting talent with opportunity since 2020.</p>
+          <div class="flex space-x-4 mt-4">
+            <a href="#" class="w-10 h-10 rounded-full bg-white bg-opacity-10 flex items-center justify-center hover:bg-opacity-20 transition transform hover:scale-110">
+              <i class="fab fa-facebook-f"></i>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-full bg-white bg-opacity-10 flex items-center justify-center hover:bg-opacity-20 transition transform hover:scale-110">
+              <i class="fab fa-twitter"></i>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-full bg-white bg-opacity-10 flex items-center justify-center hover:bg-opacity-20 transition transform hover:scale-110">
+              <i class="fab fa-linkedin-in"></i>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-full bg-white bg-opacity-10 flex items-center justify-center hover:bg-opacity-20 transition transform hover:scale-110">
+              <i class="fab fa-instagram"></i>
+            </a>
+          </div>
+        </div>
+        <div>
+          <h4 class="text-lg font-semibold mb-4">For Job Seekers</h4>
+          <ul class="space-y-2 text-gray-200">
+            <li><a href="#" class="hover:text-white transition flex items-center group"><i class="fas fa-chevron-right text-xs mr-2 group-hover:translate-x-1 transition-transform"></i> Browse Jobs</a></li>
+            <li><a href="#" class="hover:text-white transition flex items-center group"><i class="fas fa-chevron-right text-xs mr-2 group-hover:translate-x-1 transition-transform"></i> Career Advice</a></li>
+            <li><a href="#" class="hover:text-white transition flex items-center group"><i class="fas fa-chevron-right text-xs mr-2 group-hover:translate-x-1 transition-transform"></i> Resume Builder</a></li>
+            <li><a href="#" class="hover:text-white transition flex items-center group"><i class="fas fa-chevron-right text-xs mr-2 group-hover:translate-x-1 transition-transform"></i> Job Alerts</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-lg font-semibold mb-4">For Employers</h4>
+          <ul class="space-y-2 text-gray-200">
+            <li><a href="#" class="hover:text-white transition flex items-center group"><i class="fas fa-chevron-right text-xs mr-2 group-hover:translate-x-1 transition-transform"></i> Post a Job</a></li>
+            <li><a href="#" class="hover:text-white transition flex items-center group"><i class="fas fa-chevron-right text-xs mr-2 group-hover:translate-x-1 transition-transform"></i> Browse Candidates</a></li>
+            <li><a href="#" class="hover:text-white transition flex items-center group"><i class="fas fa-chevron-right text-xs mr-2 group-hover:translate-x-1 transition-transform"></i> Pricing Plans</a></li>
+            <li><a href="#" class="hover:text-white transition flex items-center group"><i class="fas fa-chevron-right text-xs mr-2 group-hover:translate-x-1 transition-transform"></i> Employer Resources</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-lg font-semibold mb-4">Contact Us</h4>
+          <ul class="space-y-2 text-gray-200">
+            <li class="flex items-center space-x-2 hover:text-white transition">
+              <i class="fas fa-map-marker-alt"></i>
+              <span>123 Business Ave, Suite 100</span>
+            </li>
+            <li class="flex items-center space-x-2 hover:text-white transition">
+              <i class="fas fa-phone"></i>
+              <span>+1 (555) 123-4567</span>
+            </li>
+            <li class="flex items-center space-x-2 hover:text-white transition">
+              <i class="fas fa-envelope"></i>
+              <span>info@jobportal.com</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-gray-400 mt-8 pt-8 text-center text-gray-300 animate-fade-in">
+        <p>© 2025 JobPortal. All rights reserved. | <a href="#" class="hover:text-white transition">Privacy Policy</a> | <a href="#" class="hover:text-white transition">Terms of Service</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Simple animation on scroll
+    document.addEventListener('DOMContentLoaded', function() {
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+      };
+      
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.style.opacity = '1';
+            entry.target.style.transform = 'translateY(0)';
+          }
+        });
+      }, observerOptions);
+      
+      // Observe all sections for animation
+      document.querySelectorAll('section').forEach(section => {
+        section.style.opacity = '0';
+        section.style.transform = 'translateY(20px)';
+        section.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+        observer.observe(section);
+      });
+    });
+  </script>
+
+</body>
+</html>
